@@ -1,0 +1,8 @@
+{#- Where to get the app. Follows facts.status, so every page says the same thing. -#}
+{%- if facts.status == "released" and facts.appStoreUrl -%}
+<a class="get" href="{{ facts.appStoreUrl }}">Get it on the App Store</a>
+{%- elif facts.status == "testflight" and facts.testflightUrl -%}
+<a class="get" href="{{ facts.testflightUrl }}">Try the beta on TestFlight</a>
+{%- else -%}
+<span class="status">Coming soon to iPhone</span>
+{%- endif -%}

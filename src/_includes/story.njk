@@ -1,0 +1,120 @@
+{#- The scroll story: two phones, the server between them, and six steps of text.
+    Needs assets/story.css and assets/story.js on the page that includes it.
+    Each element inside .stage says which states it is shown in (data-from / data-to);
+    story.js lists the states and decides which one the reader is at. -#}
+<section class="story" id="story"><div class="wrap story-grid">
+
+  <div class="stage-wrap" aria-hidden="true">
+  <div class="stage" data-state="0a"><div class="stage-inner">
+
+    <div class="roombox" data-from="2b" data-to="5a"></div>
+    <div class="roomtag" data-from="2b" data-to="5a">Room open · <span data-mins>60</span> min left</div>
+    <div class="roomtag gone" data-from="5b" data-to="5c">Room closed</div>
+
+    <svg class="wires" aria-hidden="true"><path class="w-stacked" d="M135 176 C135 98 220 70 340 70 C460 70 545 98 545 176"/><path class="w-wide" d="M290 150 C400 150 440 62 600 62 C760 62 800 150 910 150"/></svg>
+    <div class="server"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div>
+    <div class="badge" data-from="4a" data-to="4a">1</div>
+    <div class="server-name">Our server</div>
+    <div class="cap" data-from="0a" data-to="0a">Not involved. Your key is made on your phone.</div>
+    <div class="cap" data-from="1a" data-to="1b">Takes no part in pairing.</div>
+    <div class="cap" data-from="2a" data-to="2a">Sees a sealed request between two codes that change every hour. No names.</div>
+    <div class="cap" data-from="2b" data-to="3d">Passes sealed messages along. It can't read them.</div>
+    <div class="cap" data-from="4a" data-to="4a">Holds the waiting message, still sealed, in memory only.</div>
+    <div class="cap" data-from="4b" data-to="5a">Delivered, then erased from the server.</div>
+    <div class="cap" data-from="5b" data-to="5c">Keeps nothing.</div>
+
+    <div class="pkt ab" data-from="2a" data-to="2a">{% include "lock.njk" %}</div>
+    <div class="pkt ab" data-from="3a" data-to="3d">{% include "lock.njk" %}</div>
+    <div class="pkt ba" data-from="3a" data-to="3d">{% include "lock.njk" %}</div>
+    <div class="pkt hold" data-from="4a" data-to="4a">{% include "lock.njk" %}</div>
+    <div class="pkt deliver" data-from="4b" data-to="4b">{% include "lock.njk" %}</div>
+
+    <div class="beam" data-from="1a" data-to="1b"></div>
+    <div class="chip" data-from="1a" data-to="1a"><span>In person</span></div>
+    <div class="chip" data-from="1b" data-to="1b"><span>Same four emoji</span></div>
+
+    <!-- Phone A: you -->
+    <div class="phone a"><div class="screen"><i class="island"></i>
+      <div class="scr shot" data-from="0a" data-to="0a"><img src="assets/shots/welcome.png" alt=""></div>
+      <div class="scr shot" data-from="1a" data-to="1a"><img src="assets/shots/pair.png" alt=""><div class="qr over">{% include "qr.njk" %}</div></div>
+      {% include "emoji-screen.njk" %}
+      <div class="scr" data-from="2a" data-to="2a">
+        <h4>Contacts</h4>
+        <div class="row"><span class="av">B</span>Ben</div>
+        <div class="sheet"><h4>Meet Ben?</h4><div class="mu">Ben gets a request to join. The room stays open until one of you leaves, or for 1 hour.</div><span class="btn pri">Meet</span><span class="btn">Cancel</span></div>
+      </div>
+      <div class="scr room" data-from="2b" data-to="5b">
+        <div class="rh"><span class="av">B</span><div><b>Ben</b><span class="st"><span data-from="2b" data-to="3d">Secure · <span data-mins>60</span> min left</span><span class="away" data-from="4a" data-to="4a">Ben stepped away</span><span data-from="4b" data-to="5b">Secure · <span data-mins>60</span> min left</span></span></div><span class="lv">Leave</span></div>
+        <div class="sys" data-from="2b" data-to="5b" style="--i:0">Room opened. Everything here disappears for both of you when one of you leaves.</div>
+        <div class="msgs">
+          <div class="msg" data-from="3a" data-to="5b" style="--i:1">Made it to the station?</div>
+          <div class="msg me" data-from="3b" data-to="5b" style="--i:2">Yes, platform 3.</div>
+          <div class="msg" data-from="3c" data-to="5b" style="--i:3">Same plan as before?</div>
+          <div class="msg me" data-from="3d" data-to="5b" style="--i:4">Same plan. See you at 8.</div>
+          <div class="msg me" data-from="4a" data-to="5b" style="--i:5">Might be 5 minutes late.</div>
+          <div class="note" data-from="4a" data-to="4a">Ben will see this when they're back</div>
+        </div>
+        <div class="comp"><span>Message</span><i></i></div>
+      </div>
+      <div class="scr veil" data-from="5a" data-to="5a"><div class="alert"><h4>Leave the room?</h4><div class="mu">Everything disappears for both of you.</div><div class="acts"><span class="btn">Cancel</span><span class="btn red">Leave</span></div></div></div>
+      <div class="scr cover" data-from="5c" data-to="5c"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><h4>Room closed</h4><div class="mu">You left the room. Every message is gone from both phones and from our server.</div></div>
+    </div></div>
+    <div class="who a">You</div>
+
+    <!-- Phone B: Ben -->
+    <div class="phone b"><div class="screen"><i class="island"></i>
+      <div class="scr shot" data-from="0a" data-to="0a"><img src="assets/shots/setup.png" alt=""></div>
+      <div class="scr shot" data-from="1a" data-to="1a"><img src="assets/shots/scan.png" alt=""><div class="qr over cam">{% include "qr.njk" %}</div><i class="scanline"></i></div>
+      {% include "emoji-screen.njk" %}
+      <div class="scr" data-from="2a" data-to="2a">
+        <h4>Contacts</h4>
+        <div class="row"><span class="av">A</span>Ana</div>
+        <div class="sheet"><h4>Ana wants to meet</h4><div class="mu">Join within {{ facts.limits.join }}, or the request expires.</div><span class="btn pri">Join</span><span class="btn">Not now</span></div>
+      </div>
+      <div class="scr room" data-from="2b" data-to="5b">
+        <div class="rh"><span class="av">A</span><div><b>Ana</b><span class="st"><span data-from="2b" data-to="5b">Secure · <span data-mins>60</span> min left</span></span></div><span class="lv">Leave</span></div>
+        <div class="sys" data-from="2b" data-to="5b" style="--i:0">Room opened. Everything here disappears for both of you when one of you leaves.</div>
+        <div class="msgs">
+          <div class="msg me" data-from="3a" data-to="5b" style="--i:1">Made it to the station?</div>
+          <div class="msg" data-from="3b" data-to="5b" style="--i:2">Yes, platform 3.</div>
+          <div class="msg me" data-from="3c" data-to="5b" style="--i:3">Same plan as before?</div>
+          <div class="msg" data-from="3d" data-to="5b" style="--i:4">Same plan. See you at 8.</div>
+          <div class="msg" data-from="4b" data-to="5b" style="--i:5">Might be 5 minutes late.</div>
+        </div>
+        <div class="comp"><span>Message</span><i></i></div>
+      </div>
+      <div class="scr cover" data-from="4a" data-to="4a"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h4>A Chat Room is locked</h4><div class="mu">Open rooms are paused, not closed.</div></div>
+      <div class="scr cover" data-from="5c" data-to="5c"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><h4>Room closed</h4><div class="mu">Ana left the room. Every message is gone from both phones and from our server.</div></div>
+    </div></div>
+    <div class="who b">Ben</div>
+    <div class="pips"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+
+  </div></div>
+  </div>
+
+  <div class="track" aria-hidden="true"></div>
+
+  <div class="steps">
+    <div class="rail" aria-hidden="true"><i></i></div>
+    <article class="step"><span class="num">1</span><span class="kicker">Set up</span>
+      <h2>No account. Nothing to sign up for.</h2>
+      <p>Install the app and confirm you're an adult. Your phone makes its own key, and that key never leaves it. No name, no phone number, no email.</p></article>
+    <article class="step"><span class="num">2</span><span class="kicker">Pair</span>
+      <h2>Meet in person, once.</h2>
+      <p>Stand next to each other. Each phone shows a code and scans the other's. Then you both check that the same four emoji appear, and save each other under a name only you see.</p>
+      <p>It's the only way to connect. There are no usernames, no search and no invite links.</p></article>
+    <article class="step"><span class="num">3</span><span class="kicker">Meet</span>
+      <h2>Open a room.</h2>
+      <p>Tap a contact, then Meet. They get a request and have {{ facts.limits.join }} to join. If they don't, it expires and nothing is kept.</p></article>
+    <article class="step"><span class="num">4</span><span class="kicker">Talk</span>
+      <h2>Only your two phones can read it.</h2>
+      <p>Each message is sealed on your phone and opened on theirs. Our server passes it along without being able to read it. A room lasts {{ facts.limits.room }} at most.</p></article>
+    <article class="step"><span class="num">5</span><span class="kicker">Step away</span>
+      <h2>Lock your phone. The room waits.</h2>
+      <p>Switching apps or locking the phone only pauses a room. Messages for you wait, still sealed, and arrive in order when you're back.</p></article>
+    <article class="step"><span class="num">6</span><span class="kicker">Leave</span>
+      <h2>Leave, and it's gone.</h2>
+      <p>When either of you taps Leave, or the hour runs out, every message is erased from both phones and from our server. Your next room starts empty.</p></article>
+  </div>
+
+</div></section>

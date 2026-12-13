@@ -1,0 +1,113 @@
+---
+layout: layouts/base.njk
+title: How it works, in detail
+description: "What the two phones do, what the A Chat Room server sees and keeps, and how anyone can run the server and check it."
+permalink: how-it-works.html
+---
+<section class="page-top"><div class="wrap">
+  <h1>How it works, in detail</h1>
+  <p class="lede">What the two phones do, what our server sees, and how you can check it. The app is built so that the server has as little as possible to know.</p>
+</div></section>
+
+<section class="band" id="steps"><div class="wrap">
+  <h2>What happens at each step</h2>
+  <div class="cards roomy">
+    <article class="card"><span class="n">1</span><h3>Pairing makes a shared secret</h3><p>When you scan each other's codes, the two phones agree on a secret that never passes through our server. Matching emoji prove that nobody swapped a code on the way. Pairing codes change every 2 minutes and are hidden from screenshots.</p></article>
+    <article class="card"><span class="n">2</span><h3>Phones find each other without an identity</h3><p>From that secret each phone works out routing codes that change every hour. To open a room, one phone sends a sealed request to the other's current code. The server never sees a name, a contact list or a lasting ID.</p></article>
+    <article class="card"><span class="n">3</span><h3>Every room gets its own keys</h3><p>The two phones run a fresh Noise handshake (<code>Noise_KKpsk2_25519_ChaChaPoly_SHA256</code>) for each room. The keys exist only on the phones and only for that room, so a key stolen later cannot open an earlier room.</p></article>
+    <article class="card"><span class="n">4</span><h3>The server is a relay, not a store</h3><p>It keeps everything in memory and writes nothing about you to disk. If the other person has stepped away, their messages wait on the server, still encrypted, until their phone confirms it has them. Then the server overwrites them.</p></article>
+    <article class="card"><span class="n">5</span><h3>Closing a room erases it</h3><p>When either phone leaves, or {{ facts.limits.room }} after the room was opened, the server closes the room and overwrites whatever it still held. Restarting the server ends every room, because nothing is saved.</p></article>
+    <article class="card"><span class="n">6</span><h3>Contacts stay on your phone</h3><p>They're never uploaded and aren't in any backup. If you delete the app or lose your phone, they're gone. Meet again in person to reconnect.</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="data"><div class="wrap two">
+  <div>
+    <h2>What our server sees and keeps</h2>
+    <p>Here is everything, including the parts we can't avoid seeing.</p>
+    <p><a href="privacy.html">Read the privacy policy</a></p>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th scope="col">Data</th><th scope="col">What happens to it</th></tr></thead>
+      <tbody>
+        <tr><td>Your name, number, email</td><td>Never asked for, never collected</td></tr>
+        <tr><td>Your contacts and the names you give them</td><td>Stay on your phone only</td></tr>
+        <tr><td>Message content</td><td>Encrypted end to end; we can't read it</td></tr>
+        <tr><td>Chat history</td><td>Doesn't exist; erased when the room closes</td></tr>
+        <tr><td>Messages waiting for someone who stepped away</td><td>Held encrypted in server memory until delivered; erased when the room closes, {{ facts.limits.room }} at most</td></tr>
+        <tr><td>A request to meet that wasn't answered</td><td>Its routing codes stay in server memory so the other phone can show that someone wanted to meet; erased when that phone answers, 2 hours at most</td></tr>
+        <tr><td>IP address</td><td>Seen while you're connected, never logged</td></tr>
+        <tr><td>That two phones are in a room, and when</td><td>Visible to the server while the room is open, through codes that change every hour; never who you are</td></tr>
+        <tr><td>How many contacts a phone is listening for</td><td>Visible to the server as a count of codes; never who they are</td></tr>
+        <tr><td>Timing and size of messages</td><td>Visible to the server; sizes are rounded up to steps of 256 bytes, so they reveal little</td></tr>
+        <tr><td>Push token</td><td>Only if you turn notifications on. Alerts say only "Something new in {{ facts.name }}", but the server can tell your phone was notified</td></tr>
+        <tr><td>Reports</td><td>Only the messages you choose to report, sent by you</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="band" id="public"><div class="wrap two">
+  <div>
+    <h2>The server is public</h2>
+    <p>The server and the protocol are open source, so you don't have to take this page's word for any of it.</p>
+    <p><a href="{{ facts.repoUrl }}">Server and protocol on GitHub</a></p>
+  </div>
+  <div>
+    <p class="big">The repository holds everything needed to check how the service works:</p>
+    <div class="scroll"><table>
+      <tbody>
+        <tr><td>The protocol</td><td>The full specification, its threat model, and test vectors that every implementation must reproduce</td></tr>
+        <tr><td>Two reference implementations</td><td>In Go and in Python, checked against the test vectors</td></tr>
+        <tr><td>The server</td><td>The same code we run, in Go, with its tests</td></tr>
+        <tr><td>Design and deployment notes</td><td>What the server holds in memory, every limit it enforces, what it logs, and how to run it</td></tr>
+      </tbody>
+    </table></div>
+    <p>The server's code is under the AGPL-3.0. The specification is under CC BY 4.0, so anyone can write their own implementation of the protocol.</p>
+    <p>The iPhone app is not open source. It is built against a fixed copy of the public test vectors, and its build fails if that copy differs from the published one.</p>
+  </div>
+</div></section>
+
+<section class="band" id="check"><div class="wrap two">
+  <div>
+    <h2>Check it yourself</h2>
+    <p>Anyone can run the server on their own computer and test it. You need Go installed.</p>
+  </div>
+  <div>
+    <h3>Run the tests</h3>
+    <p>They include whole rooms opened over real connections, with both phones played by the reference implementation.</p>
+<pre>git clone {{ facts.repoUrl }}
+cd achatroom-server
+go vet ./... &amp;&amp; go test -race ./...</pre>
+    <h3>Run a server of your own</h3>
+    <p>This starts one on your machine at <code>ws://127.0.0.1:8080/v1</code>.</p>
+<pre>RELAY_DEV_LISTEN=127.0.0.1:8080 go run ./cmd/relay</pre>
+    <h3>Check the cryptography against the test vectors</h3>
+<pre>cd spec/reference/go &amp;&amp; go test ./...</pre>
+    <h3>Rebuild a release</h3>
+    <p>Releases are built so that the same source always gives the same image. You can rebuild one and compare it with the published one; the deployment notes in the repository say how.</p>
+    <div class="panel">
+      <p><b>Our own server is not a test server.</b> It serves the app and nothing else, so to try things out, run your own copy as above.</p>
+      <p>The app talks only to our server for now. A setting that points it at a server you run yourself is planned.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="questions"><div class="wrap two">
+  <div>
+    <h2>Technical questions</h2>
+    <p>Everyday questions are on the <a href="index.html#questions">home page</a>.</p>
+  </div>
+  <div>
+    {% faq "Can I connect to your server to test it?" %}<p>No. Our server is there for the app only, and we don't offer it for testing. The code is public so that you can run and test your own copy; see <a href="#check">Check it yourself</a>.</p>{% endfaq %}
+    {% faq "What does the server log?" %}<p>When it starts and stops, its version, and one line of totals every 60 seconds: open connections, open rooms, bytes held and passed along, and notifications sent. It never logs an IP address, a routing code, a push token or the time of a connection.</p>{% endfaq %}
+    {% faq "What can the server still see?" %}<p>The address of a phone while it is connected, how many contacts it is listening for, that two connections share a room and for how long, and the timing and rounded size of each encrypted message. It cannot see who anyone is, and nothing of this is written down.</p>{% endfaq %}
+    {% faq "What do notifications give away?" %}<p>With notifications on, the server holds a tag for each of your contacts that stays the same over time. It can tell that the same phone is notified again and again, and it can link the two phones of a pair. That is why notifications are off by default and the app tells you this before you turn them on.</p>{% endfaq %}
+    {% faq "What could a dishonest server do?" %}<p>Close rooms early or drop messages. It cannot read a message or slip one in, because it never has the keys.</p>{% endfaq %}
+    {% faq "How do I know your server runs the published code?" %}<p>You can't prove that from outside, and we won't pretend you can. What you can check is that the design never gives the server a key, so message content stays unreadable even to a server that misbehaves. What a server could misuse is the metadata listed under <a href="#data">What our server sees and keeps</a>.</p>{% endfaq %}
+    {% faq "Why is there no CDN or proxy in front of the server?" %}<p>It would see every phone's address and could log it. The server handles its own encrypted connections instead.</p>{% endfaq %}
+    {% faq "Has anyone reviewed it independently?" %}<p>No. Nobody outside the project has reviewed the protocol or audited the code. What we have checked ourselves, and what the design does not protect against, is on the <a href="security.html">security page</a>.</p>{% endfaq %}
+    {% faq "I found a security problem. Where do I report it?" %}<p>Privately, through GitHub. The <a href="security.html">security page</a> has the details.</p>{% endfaq %}
+  </div>
+</div></section>

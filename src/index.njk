@@ -1,0 +1,71 @@
+---
+layout: layouts/base.njk
+styles: [story.css]
+scripts: [story.js]
+---
+<section class="hero"><div class="wrap">
+  {% include "status.njk" %}
+  <h1>Meet once. Talk in a room.<br>Aaaaand it's gone.</h1>
+  <p class="lede">{{ facts.name }} is a private iPhone messenger for two people who have met in person. Open a room when you want to talk. When one of you leaves, or after an hour, every message is gone from both phones and from our server.</p>
+  <ul class="facts"><li>No account</li><li>No history</li><li>End-to-end encrypted</li></ul>
+  <a class="hint" href="#story">See how a room works<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+</div></section>
+
+{% include "story.njk" %}
+
+<section class="after"><div class="wrap"><div class="box">
+  <h2>That's the whole app.</h2>
+  <p>No groups, no photos, no backups, no second devices. Each of those would mean keeping something, so the answer is no in every version.</p>
+  <div class="cta"><a class="pri" href="how-it-works.html">How it works, in detail</a><a class="sec" href="#questions">Questions</a></div>
+</div></div></section>
+
+<section class="band" id="for"><div class="wrap two">
+  <div>
+    <h2>For conversations that shouldn't leave a trail</h2>
+  </div>
+  <div>
+    <p class="big">Plans, private matters, things you'd only say face to face. {{ facts.name }} gives two people a place to talk that is empty again the moment they're done.</p>
+    <p>It is not for meeting new people. There are no usernames, no search and no invite links. The only way to add someone is to stand next to them and scan each other's code.</p>
+  </div>
+</div></section>
+
+<section class="band" id="controls"><div class="wrap">
+  <h2>You stay in control</h2>
+  <div class="cards">
+    <article class="card"><h3>Face ID lock</h3><p>Lock the app immediately or after 1 or 5 minutes. Locking pauses open rooms; it doesn't close them.</p></article>
+    <article class="card"><h3>Panic wipe</h3><p>Hold for 3 seconds to delete every contact, your key and your settings, and close all rooms. It works offline, and from the app icon too.</p></article>
+    <article class="card"><h3>Forget or block</h3><p><b>Forget</b> removes a contact from both phones. <b>Block</b> also stops that phone from pairing with you again.</p></article>
+    <article class="card"><h3>Report</h3><p>Choose messages from the current room and send them to us. Nothing identifies you, and we answer every report within 24 hours.</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="never"><div class="wrap">
+  <h2>What it will never do</h2>
+  <p class="lede">These aren't missing features. Each one would break the promise, so the answer is no in every version.</p>
+  <ul class="never">
+    <li>Android, web or desktop</li><li>Group chats</li><li>Photos, files or voice</li><li>Second devices</li><li>Backups</li><li>Read receipts or typing dots</li><li>Usernames or invite links</li><li>Analytics or ads</li>
+  </ul>
+</div></section>
+
+<section class="band" id="questions"><div class="wrap two">
+  <div>
+    <h2>Questions</h2>
+    <p>The everyday ones. For what the server does and how to check it, see <a href="how-it-works.html">How it works, in detail</a>.</p>
+  </div>
+  <div>
+    {% faq "When can I get it?" %}
+      {%- if facts.status == "released" %}<p>Now, on the App Store, in the EU and EEA. It's a paid app for adults, on iPhone only.</p>
+      {%- elif facts.status == "testflight" %}<p>The App Store release is coming soon. Until then you can try the beta on TestFlight.</p>
+      {%- else %}<p>Soon. {{ facts.name }} is not in the App Store yet. It will be a paid app for adults, on iPhone only, in the EU and EEA.</p>
+      {%- endif %}
+    {% endfaq %}
+    {% faq "Can you read my messages?" %}<p>No. Only the two phones in a room hold the keys. Our server passes along encrypted data and keeps nothing on disk.</p>{% endfaq %}
+    {% faq "Why do we have to meet in person?" %}<p>Scanning codes face to face is how your phones agree on a secret and know they're talking to each other. Because there's no directory of users, nobody can find you or pretend to be someone you know.</p>{% endfaq %}
+    {% faq "What if they don't join, or one of us loses signal?" %}<p>A request expires after {{ facts.limits.join }}. If it wasn't answered, the other person's app shows that you wanted to meet, for up to two hours. Once a room is open, it survives lost connections: messages wait, encrypted, and arrive in order when the phone is back.</p>{% endfaq %}
+    {% faq "What can the other person keep?" %}<p>Whatever they see. Screenshots and screen recordings hide the messages, and the app tells you both when a screenshot is taken. But it can't stop someone photographing their screen with another camera. Share only what you'd be comfortable with them keeping.</p>{% endfaq %}
+    {% faq "What if I lose my phone?" %}<p>Your contacts are gone with it, because there are no backups. Meet people again to reconnect. With Face ID lock on, nobody else can open the app.</p>{% endfaq %}
+    {% faq "What do you hand over to police?" %}<p>There is nothing to hand over. See the <a href="law-enforcement.html">law-enforcement statement</a>.</p>{% endfaq %}
+    {% faq "How much does it cost?" %}<p>{{ facts.name }} is a one-time purchase on the App Store{% if facts.price %}: {{ facts.price }}{% endif %}. No subscription and no ads. The price pays for the server, so there is nothing about you to sell.{% if not facts.price %} The amount isn't final yet.{% endif %}</p>{% endfaq %}
+    {% faq "Is it open source?" %}<p>The server and the protocol are; the iPhone app is not. Anyone can read the server's code, run it and test it. <a href="how-it-works.html#public">More about that</a>.</p>{% endfaq %}
+  </div>
+</div></section>
