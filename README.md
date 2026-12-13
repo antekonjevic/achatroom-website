@@ -19,17 +19,6 @@ npm run build     # writes _site/, and prints which legal blanks are still open
 npm run dev       # serves it locally and rebuilds on change
 ```
 
-## Publishing
-
-GitHub Pages, from this repository. In the repository settings, Pages → Source: GitHub
-Actions; Custom domain: `achatroom.interesting-projects.com`; Enforce HTTPS once the
-certificate is issued. In DNS (Route 53), a CNAME record for `achatroom` pointing at
-`antekonjevic.github.io`.
-
-Before the site goes public: fill the legal blanks in `src/_data/facts.js` (the build names
-the ones still open), and set `status` there when the app reaches TestFlight and the App
-Store.
-
 ## Text that lives elsewhere
 
 The app's own wording is in the app repository. The protocol, threat model and the
