@@ -37,7 +37,8 @@ logs:
 | A request to meet that was not answered (random routing tokens and a check value; no names and no keys) | So that the other person's app can show that someone wanted to meet | Until their app answers it, or 2 hours |
 | A removal notice, if you delete a contact whose phone is not connected (random routing tokens and a check value; no names and no keys) | So that their phone deletes you too the next time it connects | Until delivered, or 30 days |
 | Your device's push token (only if you turn notifications on) | To send "Something new in A Chat Room" | Up to 30 days, or until you turn notifications off |
-| Your IP address, when your app sends a report or downloads the ban list (our separate report service) | To answer that request | Only during the request; the report service keeps no IP addresses |
+| Your IP address, when your app sends a report or downloads the ban list (our separate report service) | To answer that request | Only during the request; the report service writes no IP address anywhere |
+| When you send a report: a count of reports from your network (your IPv4 address, or the first half of your IPv6 address), under a scrambled code that changes every hour | So that one sender cannot flood the service and block everyone else's reports | In memory only, at most 1 hour; then the code and the count are discarded and cannot be traced back to an address |
 
 ## Reports
 
@@ -86,6 +87,8 @@ The site itself sets no cookies, runs no analytics and loads nothing from third 
 - Reports: your consent when you choose to send one (Art. 6(1)(a)); for the person
   reported, our legitimate interest in keeping the service safe (Art. 6(1)(f)).
 - Ban list: our legitimate interest in keeping the service safe (Art. 6(1)(f)).
+- The hourly count of reports per network: our legitimate interest in keeping the report
+  service available to everyone (Art. 6(1)(f)).
 - Emails you send us: performance of our terms and, for privacy requests, our legal
   obligations (Art. 6(1)(b) and (c)).
 - Register of legal requests: our legal obligations (Art. 6(1)(c)).

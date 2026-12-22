@@ -8,9 +8,10 @@
 --ln:light-dark(#DEDEE8,#2C2C3A);--ink:light-dark(#14141C,#F2F2F7);--mu:light-dark(#5B5B6B,#A3A3B5);
 --ac:light-dark(#4347B8,#9EA1FF);--ac-ink:light-dark(#FFFFFF,#12122A);--ac-soft:light-dark(rgba(67,71,184,.09),rgba(158,161,255,.14));
 --ok:light-dark(#1E8E4E,#5BD38A);--dg:light-dark(#C2352B,#FF7A6E);
-/* inside the phones: iOS system colours, as the app uses */
+/* inside the phones: iOS system colours, as the app uses; its accent is --ac, and what
+   it writes on the accent is --ac-ink (the app's AccentColor and onAccent) */
 --scr:light-dark(#FFFFFF,#000000);--scr2:light-dark(#F2F2F7,#1C1C1E);--scr-ink:light-dark(#000000,#FFFFFF);
---scr-mu:light-dark(#6C6C70,#98989F);--ios:light-dark(#007AFF,#0A84FF);--frame:light-dark(#B9BAC4,#6A6B78)}
+--scr-mu:light-dark(#6C6C70,#98989F);--frame:light-dark(#B9BAC4,#6A6B78)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
