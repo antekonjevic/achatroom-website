@@ -1,0 +1,11 @@
+Copyright © 2026 Ante Konjevic. All rights reserved.
+
+This repository is public so that anyone can see how the A Chat Room website is built. It
+is not open source: no permission is given to reuse its text, design, images or code
+without written permission from the copyright holder.
+
+One part has a licence of its own: the Newsreader font in src/assets/fonts, under the SIL
+Open Font License 1.1 (src/assets/fonts/OFL.txt).
+
+The server and the protocol specification are published separately, under licences of
+their own: https://github.com/antekonjevic/achatroom-server.

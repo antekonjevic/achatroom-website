@@ -25,3 +25,7 @@ The app's own wording is in the app repository. The protocol, threat model and t
 server's design are in [achatroom-server](https://github.com/antekonjevic/achatroom-server),
 which the security page links to.
 
+## Licence
+
+Copyright © 2026 Ante Konjevic. All rights reserved (`LICENSE`), except the Newsreader font,
+which is under the SIL Open Font License.
