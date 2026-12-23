@@ -3,6 +3,9 @@
 // a marked blank on the legal pages, and the build prints which blanks are still open.
 export default {
   name: 'A Chat Room',
+  // The line that goes with the name, in its two halves: the home page sets one each side
+  // of the door, and the page title and link preview join them.
+  tagline: ['For two.', 'For now.'],
   description: 'An iPhone messenger for two people who have met in person. Open a private room when you want to talk; when one of you leaves, or after an hour, every message is gone.',
 
   // Where the app is in its release: 'coming-soon', 'testflight' or 'released'.
@@ -15,7 +18,7 @@ export default {
   price: '',
 
   contact: 'me@konjevicante.com',
-  // Where this site is published (GitHub Pages, custom domain; see README.md). No trailing slash.
+  // Where this site is published (see README.md). No trailing slash.
   websiteUrl: 'https://achatroom.interesting-projects.com',
   repoUrl: 'https://github.com/antekonjevic/achatroom-server',
   // The relay the app talks to. It serves the app only; it is not offered for testing.
@@ -36,6 +39,6 @@ export default {
     address: 'Zagreb',  // the obrt's seat
     vatId: '',          // only if registered for VAT ('HR' + OIB); left empty, the line is not shown
     register: 'Obrtni registar, MBO 99323303',
-    effectiveDate: '13 December 2026', // [date]: the date the legal text last changed
+    effectiveDate: '23 December 2026', // [date]: the date the legal text last changed
   },
 };

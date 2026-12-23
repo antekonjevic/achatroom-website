@@ -17,7 +17,7 @@
     <div class="server-name">Our server</div>
     <div class="cap" data-from="0a" data-to="0a">Not involved. Your key is made on your phone.</div>
     <div class="cap" data-from="1a" data-to="1b">Takes no part in pairing.</div>
-    <div class="cap" data-from="2a" data-to="2a">Sees a sealed request between two codes that change every hour. No names.</div>
+    <div class="cap" data-from="2a" data-to="2a">Passes a request to a code that changes every hour. No names.</div>
     <div class="cap" data-from="2b" data-to="3d">Passes sealed messages along. It can't read them.</div>
     <div class="cap" data-from="4a" data-to="4a">Holds the waiting message, still sealed, in memory only.</div>
     <div class="cap" data-from="4b" data-to="5a">Delivered, then erased from the server.</div>
@@ -47,11 +47,11 @@
         <div class="rh"><span class="av">B</span><div><b>Ben</b><span class="st"><span data-from="2b" data-to="3d">Secure · <span data-mins>60</span> min left</span><span class="away" data-from="4a" data-to="4a">Ben stepped away</span><span data-from="4b" data-to="5b">Secure · <span data-mins>60</span> min left</span></span></div><span class="lv">Leave</span></div>
         <div class="sys" data-from="2b" data-to="5b" style="--i:0">Room opened. Everything here disappears for both of you when one of you leaves.</div>
         <div class="msgs">
-          <div class="msg" data-from="3a" data-to="5b" style="--i:1">Made it to the station?</div>
-          <div class="msg me" data-from="3b" data-to="5b" style="--i:2">Yes, platform 3.</div>
-          <div class="msg" data-from="3c" data-to="5b" style="--i:3">Same plan as before?</div>
-          <div class="msg me" data-from="3d" data-to="5b" style="--i:4">Same plan. See you at 8.</div>
-          <div class="msg me" data-from="4a" data-to="5b" style="--i:5">Might be 5 minutes late.</div>
+          <div class="msg" data-from="3a" data-to="5b" style="--i:1">How was your first day?</div>
+          <div class="msg me" data-from="3b" data-to="5b" style="--i:2">Great, lovely people.</div>
+          <div class="msg" data-from="3c" data-to="5b" style="--i:3">Told you. Pizza tonight?</div>
+          <div class="msg me" data-from="3d" data-to="5b" style="--i:4">Yes please, I'm starving.</div>
+          <div class="msg me" data-from="4a" data-to="5b" style="--i:5">And garlic bread!</div>
           <div class="note" data-from="4a" data-to="4a">Ben will see this when they're back</div>
         </div>
         <div class="comp"><span>Message</span><i></i></div>
@@ -75,11 +75,11 @@
         <div class="rh"><span class="av">A</span><div><b>Ana</b><span class="st"><span data-from="2b" data-to="5b">Secure · <span data-mins>60</span> min left</span></span></div><span class="lv">Leave</span></div>
         <div class="sys" data-from="2b" data-to="5b" style="--i:0">Room opened. Everything here disappears for both of you when one of you leaves.</div>
         <div class="msgs">
-          <div class="msg me" data-from="3a" data-to="5b" style="--i:1">Made it to the station?</div>
-          <div class="msg" data-from="3b" data-to="5b" style="--i:2">Yes, platform 3.</div>
-          <div class="msg me" data-from="3c" data-to="5b" style="--i:3">Same plan as before?</div>
-          <div class="msg" data-from="3d" data-to="5b" style="--i:4">Same plan. See you at 8.</div>
-          <div class="msg" data-from="4b" data-to="5b" style="--i:5">Might be 5 minutes late.</div>
+          <div class="msg me" data-from="3a" data-to="5b" style="--i:1">How was your first day?</div>
+          <div class="msg" data-from="3b" data-to="5b" style="--i:2">Great, lovely people.</div>
+          <div class="msg me" data-from="3c" data-to="5b" style="--i:3">Told you. Pizza tonight?</div>
+          <div class="msg" data-from="3d" data-to="5b" style="--i:4">Yes please, I'm starving.</div>
+          <div class="msg" data-from="4b" data-to="5b" style="--i:5">And garlic bread!</div>
         </div>
         <div class="comp"><span>Message</span><i></i></div>
       </div>
@@ -102,10 +102,10 @@
     <article class="step"><span class="num">2</span><span class="kicker">Pair</span>
       <h2>Meet in person, once.</h2>
       <p>Stand next to each other. Each phone shows a code and scans the other's. Then you both check that the same four emoji appear, and save each other under a name only you see.</p>
-      <p>It's the only way to connect. There are no usernames, no search and no invite links.</p></article>
+      <p>Scanning is the only way to connect. There are no usernames, no search and no invite links.</p></article>
     <article class="step"><span class="num">3</span><span class="kicker">Meet</span>
       <h2>Open a room.</h2>
-      <p>Tap a contact, then Meet. They get a request and have {{ facts.limits.join }} to join. If they don't, it expires and nothing is kept.</p></article>
+      <p>Tap a contact, then Meet. They get a request and have {{ facts.limits.join }} to join. If they miss it, their app shows that you wanted to meet, for up to two hours.</p></article>
     <article class="step"><span class="num">4</span><span class="kicker">Talk</span>
       <h2>Only your two phones can read it.</h2>
       <p>Each message is sealed on your phone and opened on theirs. Our server passes it along without being able to read it. A room lasts {{ facts.limits.room }} at most.</p></article>

@@ -39,8 +39,6 @@ function fillBlanks(text, file) {
 export default function (eleventyConfig) {
   eleventyConfig.setLibrary('md', md);
   eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' });
-  // GitHub Pages reads the custom domain from this file.
-  eleventyConfig.addPassthroughCopy({ 'src/CNAME': 'CNAME' });
   eleventyConfig.addWatchTarget(LEGAL_DIR);
 
   // {% legal "terms.md" %}: a document from legal/ as HTML, without its own title

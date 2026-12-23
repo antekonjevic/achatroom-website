@@ -9,7 +9,7 @@ permalink: support.html
 ## Contact
 
 - General questions: {{ facts.contact }}
-- Report abuse: use **Report** inside a room (Contact details → Report a message), or write to {{ facts.contact }}. We answer every report within 24 hours.
+- Report abuse: in an open room, tap the name at the top, then **Report a message**. Or write to {{ facts.contact }}. We review every report within 24 hours. A report from the app doesn't say who sent it, so we can't reply to it; write to us by email if you want an answer.
 - Security issues: see the [security page](security.html).
 - Privacy requests: {{ facts.contact }}
 
@@ -25,7 +25,7 @@ Meet in person. Both of you open **+** on the Contacts screen, show your code an
 
 ### Why can't I add someone remotely?
 
-Meeting in person is the only way in. It means nobody can find or message you unless you chose to scan their code, and it lets both phones confirm each other's keys directly.
+The app is made for people who have met. Nobody can find or message you unless you have scanned each other's codes, and it lets both phones confirm each other's keys directly.
 
 ### How long does a room last?
 

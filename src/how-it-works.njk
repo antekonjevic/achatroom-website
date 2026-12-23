@@ -12,11 +12,11 @@ permalink: how-it-works.html
 <section class="band" id="steps"><div class="wrap">
   <h2>What happens at each step</h2>
   <div class="cards roomy">
-    <article class="card"><span class="n">1</span><h3>Pairing makes a shared secret</h3><p>When you scan each other's codes, the two phones agree on a secret that never passes through our server. Matching emoji prove that nobody swapped a code on the way. Pairing codes change every 2 minutes and are hidden from screenshots.</p></article>
-    <article class="card"><span class="n">2</span><h3>Phones find each other without an identity</h3><p>From that secret each phone works out routing codes that change every hour. To open a room, one phone sends a sealed request to the other's current code. The server never sees a name, a contact list or a lasting ID.</p></article>
+    <article class="card"><span class="n">1</span><h3>Pairing makes a shared secret</h3><p>When you scan each other's codes, the two phones agree on a secret that never passes through our server. Matching emoji show that nobody swapped a code on the way. Pairing codes change every 2 minutes and are hidden from screenshots.</p></article>
+    <article class="card"><span class="n">2</span><h3>Phones find each other without an identity</h3><p>From that secret each phone works out routing codes that change every hour. To open a room, one phone sends a request to the other's code, marked so that only that phone can tell who it is from. The server never sees a name or a contact list. It sees a lasting tag only if you turn notifications on.</p></article>
     <article class="card"><span class="n">3</span><h3>Every room gets its own keys</h3><p>The two phones run a fresh Noise handshake (<code>Noise_KKpsk2_25519_ChaChaPoly_SHA256</code>) for each room. The keys exist only on the phones and only for that room, so a key stolen later cannot open an earlier room.</p></article>
     <article class="card"><span class="n">4</span><h3>The server is a relay, not a store</h3><p>It keeps everything in memory and writes nothing about you to disk. If the other person has stepped away, their messages wait on the server, still encrypted, until their phone confirms it has them. Then the server overwrites them.</p></article>
-    <article class="card"><span class="n">5</span><h3>Closing a room erases it</h3><p>When either phone leaves, or {{ facts.limits.room }} after the room was opened, the server closes the room and overwrites whatever it still held. Restarting the server ends every room, because nothing is saved.</p></article>
+    <article class="card"><span class="n">5</span><h3>Closing a room erases it</h3><p>When either phone leaves, or {{ facts.limits.room }} after the room was opened, the server closes the room and overwrites whatever it still held. A phone that is offline at that moment erases the room when it reconnects, or when the hour is up. Restarting the server ends every room, because nothing is saved.</p></article>
     <article class="card"><span class="n">6</span><h3>Contacts stay on your phone</h3><p>They're never uploaded and aren't in any backup. If you delete the app or lose your phone, they're gone. Meet again in person to reconnect.</p></article>
   </div>
 </div></section>
@@ -38,11 +38,11 @@ permalink: how-it-works.html
         <tr><td>Messages waiting for someone who stepped away</td><td>Held encrypted in server memory until delivered; erased when the room closes, {{ facts.limits.room }} at most</td></tr>
         <tr><td>A request to meet that wasn't answered</td><td>Its routing codes stay in server memory so the other phone can show that someone wanted to meet; erased when that phone answers, 2 hours at most</td></tr>
         <tr><td>IP address</td><td>Seen while you're connected, never logged</td></tr>
-        <tr><td>That two phones are in a room, and when</td><td>Visible to the server while the room is open, through codes that change every hour; never who you are</td></tr>
+        <tr><td>That two phones are in a room, and when</td><td>Visible to the server while the room is open, through temporary codes; never who you are</td></tr>
         <tr><td>How many contacts a phone is listening for</td><td>Visible to the server as a count of codes; never who they are</td></tr>
         <tr><td>Timing and size of messages</td><td>Visible to the server; sizes are rounded up to steps of 256 bytes, so they reveal little</td></tr>
         <tr><td>Push token</td><td>Only if you turn notifications on. Alerts say only "Something new in {{ facts.name }}", but the server can tell your phone was notified</td></tr>
-        <tr><td>Reports</td><td>Only the messages you choose to report, sent by you</td></tr>
+        <tr><td>Reports</td><td>The messages you choose, your note, the app version and the other person's public key, sent to a separate report service; kept encrypted for 90 days. Not who sent it</td></tr>
       </tbody>
     </table>
   </div>
@@ -101,7 +101,7 @@ go vet ./... &amp;&amp; go test -race ./...</pre>
   </div>
   <div>
     {% faq "Can I connect to your server to test it?" %}<p>No. Our server is there for the app only, and we don't offer it for testing. The code is public so that you can run and test your own copy; see <a href="#check">Check it yourself</a>.</p>{% endfaq %}
-    {% faq "What does the server log?" %}<p>When it starts and stops, its version, and one line of totals every 60 seconds: open connections, open rooms, bytes held and passed along, and notifications sent. It never logs an IP address, a routing code, a push token or the time of a connection.</p>{% endfaq %}
+    {% faq "What does the server log?" %}<p>When it starts and stops, its version, and one line of totals every 60 seconds: open connections, open rooms, bytes held and passed along, and notifications sent, failed or dropped. It never logs an IP address, a routing code, a push token or the time of a connection.</p>{% endfaq %}
     {% faq "What can the server still see?" %}<p>The address of a phone while it is connected, how many contacts it is listening for, that two connections share a room and for how long, and the timing and rounded size of each encrypted message. It cannot see who anyone is, and nothing of this is written down.</p>{% endfaq %}
     {% faq "What do notifications give away?" %}<p>With notifications on, the server holds a tag for each of your contacts that stays the same over time. It can tell that the same phone is notified again and again, and it can link the two phones of a pair. That is why notifications are off by default and the app tells you this before you turn them on.</p>{% endfaq %}
     {% faq "What could a dishonest server do?" %}<p>Close rooms early or drop messages. It cannot read a message or slip one in, because it never has the keys.</p>{% endfaq %}

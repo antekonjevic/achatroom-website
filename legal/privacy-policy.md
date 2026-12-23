@@ -73,9 +73,12 @@ https://www.apple.com/legal/privacy/
 
 ## This website
 
-The website is served by GitHub Pages (GitHub, Inc.). As its hosting provider, GitHub
-records visitors' IP addresses in its server logs under its own privacy statement:
-https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement.
+The website runs on a server we rent from Leaseweb Netherlands B.V. in Amsterdam, separate
+from the servers the app uses. When you visit, that server logs your IP address, the time,
+the page or file you asked for, the page that linked to it, the name and version of your
+browser, and the result. We use this log only to keep the website running and secure. It
+is deleted automatically after 15 days at most.
+
 The site itself sets no cookies, runs no analytics and loads nothing from third parties.
 
 ## Legal basis (GDPR)
@@ -92,21 +95,22 @@ The site itself sets no cookies, runs no analytics and loads nothing from third 
 - Emails you send us: performance of our terms and, for privacy requests, our legal
   obligations (Art. 6(1)(b) and (c)).
 - Register of legal requests: our legal obligations (Art. 6(1)(c)).
-- This website: our legitimate interest in publishing information about the service
-  (Art. 6(1)(f)); GitHub processes visitors' addresses as our hosting provider.
+- This website and its log: our legitimate interest in publishing information about the
+  service and in keeping the website running and secure (Art. 6(1)(f)).
 
 ## Where data is processed
 
-Our servers are in the European Union (the relay in Finland, hosted by Hetzner Online GmbH;
-the report service with a hosting provider in the EU), under data processing agreements. Apple's push service may process the push token outside the EU under
-Apple's own safeguards.
+The servers the app uses are in the European Union (the relay in Finland, hosted by Hetzner
+Online GmbH; the report service with a hosting provider in the EU). This website's server is in the Netherlands, hosted by Leaseweb Netherlands B.V.
+Apple's push service may process the push token outside the EU under Apple's own
+safeguards.
 
 ## Your rights
 
 You have the rights of access, rectification, erasure, restriction, objection and
 portability, and the right to complain to the Croatian Personal Data Protection Agency
-(AZOP, azop.hr). Because we hold no data linked to you, most requests will find nothing
-to act on; we will still answer every request within one month.
+(AZOP, azop.hr). Apart from the website's log, we hold no data linked to you, so most
+requests will find nothing to act on; we will still answer every request within one month.
 
 ## Children
 
@@ -114,5 +118,4 @@ A Chat Room is for adults (18+).
 
 ## Changes
 
-We will publish changes here and update the effective date. Material changes will be
-announced in the app.
+We will publish changes on this page and update the effective date.

@@ -3,10 +3,11 @@
    its own sheet, story.css. */
 /* One column for every page: --col is its widest, --gut the space kept at each side.
    Everything with an edge (the story, panels, cards, tables, header, footer) fills it. */
-:root{color-scheme:light dark;--col:1200px;--gut:max(3vw,20px);
---bg:light-dark(#FBFBFD,#0D0D14);--sf:light-dark(#FFFFFF,#16161F);--sf2:light-dark(#F1F1F6,#1F1F2B);
---ln:light-dark(#DEDEE8,#2C2C3A);--ink:light-dark(#14141C,#F2F2F7);--mu:light-dark(#5B5B6B,#A3A3B5);
---ac:light-dark(#4347B8,#9EA1FF);--ac-ink:light-dark(#FFFFFF,#12122A);--ac-soft:light-dark(rgba(67,71,184,.09),rgba(158,161,255,.14));
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-latin.woff2) format("woff2");font-weight:300 400;font-display:swap}
+:root{color-scheme:light dark;--col:1200px;--gut:max(3vw,20px);--serif:Newsreader,"New York",Georgia,serif;
+--bg:light-dark(#FFFFFF,#000000);--sf:light-dark(#FFFFFF,#121216);--sf2:light-dark(#F5F5F7,#0F0F12);
+--ln:light-dark(#D3D4E4,#2A2A2E);--ink:light-dark(#000000,#FFFFFF);--mu:light-dark(#5E5E66,#A9A9B0);
+--ac:light-dark(#4347B8,#9EA1FF);--ac-ink:light-dark(#FFFFFF,#12122A);--ac-soft:light-dark(#F0F0FA,#111118);
 --ok:light-dark(#1E8E4E,#5BD38A);--dg:light-dark(#C2352B,#FF7A6E);
 /* inside the phones: iOS system colours, as the app uses; its accent is --ac, and what
    it writes on the accent is --ac-ink (the app's AccentColor and onAccent) */
@@ -17,6 +18,10 @@ html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--ac)}
 h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.02}
+b,strong{color:var(--ink)}
+/* the home page is always the dark room; every other page follows the device */
+.night{color-scheme:dark}.night h1,.night h2{font-weight:300}
 .wrap{max-width:calc(var(--col) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
 
 /* header */
@@ -24,43 +29,35 @@ h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
 .top .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:17px;color:var(--ink);text-decoration:none}
 .mark{width:32px;height:32px;border-radius:7.5px;display:block}
-.nav{display:flex;gap:22px;margin-left:auto}.nav a{color:var(--mu);text-decoration:none;font-size:15px}.nav a:hover{color:var(--ink)}
-
-/* hero */
-.hero{padding:clamp(56px,10vh,120px) 0 clamp(40px,7vh,80px);text-align:center}
-.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:750}
-.hero .lede{font-size:clamp(18px,1.6vw,21px);color:var(--mu);max-width:36em;margin:26px auto 0;text-wrap:pretty}
-.hero .facts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:30px 0 0;padding:0;list-style:none}
-.hero .facts li{font-size:14px;padding:7px 14px;border-radius:99px;background:var(--ac-soft);color:var(--ac);font-weight:550}
-.hint{display:inline-flex;flex-direction:column;align-items:center;gap:8px;margin-top:clamp(36px,6vh,64px);font-size:14px;color:var(--mu);text-decoration:none}
-.hint svg{animation:nudge 1.8s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateY(5px)}}
+.nav{display:flex;gap:22px;margin-left:auto}.nav a{color:var(--mu);text-decoration:none;font-size:15px;display:inline-flex;align-items:center;min-height:44px}.nav a:hover{color:var(--ink)}
 
 /* after the story */
-.after{padding:clamp(40px,7vh,90px) 0 clamp(8px,2vh,24px);text-align:center}
-.after .box{background:var(--ac-soft);border-radius:36px;padding:clamp(44px,8vh,96px) 24px}
-.after h2{font-size:clamp(30px,3.6vw,46px);font-weight:740}
+.after{padding:clamp(70px,14vh,150px) 0 clamp(50px,10vh,120px);text-align:center}
+.after h2{font-size:clamp(44px,7vw,100px)}
 .after p{color:var(--mu);max-width:34em;margin:18px auto 0}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
 .cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;font-weight:600;text-decoration:none;font-size:16px}
-.cta .pri{background:var(--ac);color:var(--ac-ink)}.cta .sec{background:var(--bg);color:var(--ink)}
+.cta .pri{background:var(--ink);color:var(--bg)}.cta .sec{background:var(--sf2);color:var(--ink)}
 footer{padding:28px 0 36px;font-size:14px;color:var(--mu)}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
-footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{color:var(--mu)}
+footer nav{display:flex;gap:0 18px;flex-wrap:wrap}footer a{color:var(--mu);display:inline-flex;align-items:center;min-height:44px}footer .wrap{align-items:center}
 
 .nav a[aria-current]{color:var(--ink)}
-@media (max-width:999px){.nav{display:none}}
+.menu{display:none;margin-left:auto;position:relative}
+.menu summary{list-style:none;cursor:pointer;width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;border-radius:12px}.menu summary::-webkit-details-marker{display:none}
+.menu i{width:22px;height:10px;border-block:2px solid var(--ink);transition:height .2s}.menu[open] i{height:2px;border-bottom:0}
+.menu nav{position:absolute;right:-6px;top:50px;width:210px;padding:8px;border-radius:20px;background:light-dark(#FFFFFF,#1A1A1F);box-shadow:0 20px 50px -12px rgba(0,0,0,.45)}
+.menu a{display:flex;align-items:center;min-height:48px;padding:0 16px;border-radius:13px;color:var(--ink);text-decoration:none;font-size:17px}.menu a[aria-current]{background:var(--sf2)}
+@media (max-width:599px){.nav{display:none}.menu{display:block}}
 
 /* where to get the app: a quiet label until there is a link to give */
 .status{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:620;padding:7px 15px 7px 12px;border-radius:99px;background:var(--sf2);color:var(--ink)}
 .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac)}
-.get{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;background:var(--ac);color:var(--ac-ink);font-weight:600;font-size:16px;text-decoration:none}
-.hero .status,.hero .get{margin-bottom:26px}
-.hero .small{font-size:14.5px;color:var(--mu);margin:18px 0 0}
+.get{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;text-decoration:none}
 
 /* sections: separated by space and soft filled shapes, never by lines */
 .band{padding:clamp(44px,7vh,88px) 0}
-.band h2{font-size:clamp(28px,3.4vw,42px);font-weight:740}
+.band h2{font-size:clamp(38px,5vw,68px)}
 .band h2+p,.band .lede{margin-top:16px}
 .band p{color:var(--mu);margin:0 0 14px;text-wrap:pretty}
 .band .lede{font-size:clamp(18px,1.5vw,20px);max-width:40em}
@@ -72,7 +69,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{color:var(--mu)}
 .big{font-size:clamp(19px,1.7vw,22px)}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:30px}
-.cards.roomy{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.cards.roomy{grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}
 .card{background:var(--sf2);border-radius:22px;padding:22px 22px 10px}
 .card h3{margin:0 0 8px}
 .card code{overflow-wrap:anywhere}
@@ -110,15 +107,15 @@ pre code{background:none;padding:0;font-size:inherit}
 
 /* the top of a page that is not the home page */
 .page-top{padding:clamp(48px,8vh,96px) 0 clamp(8px,2vh,24px)}
-.page-top h1{font-size:clamp(36px,5.2vw,62px);font-weight:750}
+.page-top h1{font-size:clamp(44px,7vw,92px)}
 .page-top .lede{font-size:clamp(18px,1.6vw,21px);color:var(--mu);max-width:36em;margin:22px 0 0;text-wrap:pretty}
 
 /* documents: privacy, terms, law enforcement, security, support */
 .doc{padding-top:clamp(44px,7vh,88px);padding-bottom:clamp(48px,8vh,96px)}
 /* the text keeps a readable line length and starts at the column's left edge */
 .doc>*{max-width:780px}
-.doc h1{font-size:clamp(34px,4.6vw,52px);font-weight:750;margin-bottom:26px}
-.doc h2{font-size:24px;font-weight:700;margin:44px 0 12px}
+.doc h1{font-size:clamp(42px,6vw,72px);margin-bottom:26px}
+.doc h2{font-size:30px;margin:44px 0 12px}
 .doc h3{font-size:18.5px;font-weight:660;letter-spacing:-.01em;margin:26px 0 6px}
 .doc p,.doc li{color:color-mix(in srgb,var(--ink) 80%,var(--bg))}
 .doc p{margin:0 0 14px}

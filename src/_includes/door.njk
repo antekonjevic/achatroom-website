@@ -1,0 +1,13 @@
+{#- The first screen: a door of light, two people in it, and the headline: the name (read
+    out, not shown: the brand mark is right above), the tagline's halves each side of the door,
+    and the last line once scrolling has closed it. Needs assets/room.css and assets/room.js. -#}
+<section class="scene" id="top"><div class="set">
+  <div class="halo"></div><div class="ground"></div><div class="spill"></div><div class="door"></div>
+  <svg class="people" viewBox="0 0 260 270" aria-hidden="true"><defs><g id="two-people"><ellipse cx="86" cy="25" rx="13" ry="16"/><path d="M78 36V48C72 54 60 54 55 64 49 78 47 112 48 128 49 138 53 144 56 146L57 186 64 187 67 262C64 265 60 267 60 270H82L84 196H88L92 270H113C113 267 109 265 106 262L108 187 115 186 116 146C119 144 123 138 124 128 125 112 123 78 117 64 112 54 100 54 94 48V36Z"/><ellipse cx="179.5" cy="40" rx="12.5" ry="15.5"/><path d="M171 50V61C165 67 153 67 148 77 143 90 141 120 142 135 143 144 147 149 150 150L151 162 157 163 160 262C157 265 153 267 153 270H174L177 176H181L185 270H206C206 267 202 265 199 262L202 163 208 162 209 150C212 149 216 144 217 135 218 120 216 90 211 77 206 67 194 67 188 61V50Z"/></g></defs><use href="#two-people"/></svg>
+  <svg class="people shade" viewBox="0 0 260 270" preserveAspectRatio="none" aria-hidden="true"><use href="#two-people"/></svg>
+  <div class="talk" aria-hidden="true"><span class="on" style="--n:0">How was your first day?</span><span class="me" style="--n:1">Great, lovely people.</span><span style="--n:2">Told you. Pizza tonight?</span></div>
+  <h1><span class="say-0">{{ facts.name }}.</span> <span class="say-1">{{ facts.tagline[0] }}</span> <span class="say-2">{{ facts.tagline[1] }}</span> <span class="say-3">And then it's gone.</span></h1>
+  <p class="payoff">When one of you leaves, or after an hour, every message is gone from both phones and from our server. <b>No account. No history. End-to-end encrypted.</b></p>
+  <div class="intro"><p>{{ facts.name }} is a private iPhone messenger for two people who have met in person.</p>{% include "status.njk" %}</div>
+  <a class="enter" href="#story">See how a room works<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+</div></section>

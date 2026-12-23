@@ -13,7 +13,7 @@
 .step .num{position:absolute;left:-40px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:650;background:var(--sf2);color:var(--mu);box-shadow:0 0 0 5px var(--bg);transition:background .4s,color .4s}
 .step.done .num{background:color-mix(in srgb,var(--ac) 16%,var(--bg));color:var(--ac)}
 .step.active .num{background:var(--ac);color:var(--ac-ink)}
-.step h2{font-size:clamp(31px,7.6vw,42px);font-weight:720}
+.step h2{font-size:clamp(36px,8.6vw,50px)}
 .step p{margin:0;font-size:clamp(18px,4.4vw,20px);color:var(--mu);text-wrap:pretty}
 .step .kicker{font-size:14px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ac)}
 
@@ -175,3 +175,27 @@ html:not(.js) .steps{padding-bottom:28px}
 .pkt.on{opacity:1;offset-distance:50%}
 .stage[data-state="5b"] .room .msg,.stage[data-state="5b"] .room .sys,.stage[data-state="5b"] .room .note{filter:none;transform:none}
 }
+
+/* In the dark home page the open room is the light: it widens like the door, and what is
+   written on it turns dark. Before the room opens and after it closes, all is black. */
+.roombox{background:linear-gradient(#fff,#f3f3ff 55%,#dcddff);box-shadow:none}
+.js .roombox{clip-path:inset(0 50% round 56px);transition:opacity .35s,clip-path .9s cubic-bezier(.3,.7,.2,1)}
+.js .roombox.on{clip-path:inset(0 0 round 56px)}
+.stage{color:var(--ink)}
+.stage:is([data-state="2b"],[data-state="3a"],[data-state="3b"],[data-state="3c"],[data-state="3d"],[data-state="4a"],[data-state="4b"],[data-state="5a"]){color-scheme:light}
+.stage::before{content:"";position:absolute;inset:-12% -10%;background:radial-gradient(closest-side,rgba(120,124,255,.5),rgba(70,74,190,.14) 70%,transparent);opacity:0;transition:opacity .8s}
+.stage:is([data-state="2b"],[data-state="3a"],[data-state="3b"],[data-state="3c"],[data-state="3d"],[data-state="4a"],[data-state="4b"],[data-state="5a"])::before{opacity:1}
+.roomtag{background:#000;color:#fff}.roomtag.gone{background:var(--sf2);color:var(--mu)}
+.server-name,.cap,.who,.step h2,.step p,.step .kicker{transition-property:color,opacity,transform;transition-duration:.45s,.5s,.9s}
+.step h2{font-weight:300}
+@media (min-width:1000px){
+.story-grid:has(.stage:is([data-state="2b"],[data-state="3a"],[data-state="3b"],[data-state="3c"],[data-state="3d"],[data-state="4a"],[data-state="4b"],[data-state="5a"])) .steps{color-scheme:light;color:var(--ink)}
+.js .step h2{font-size:calc(56px*var(--k,1));letter-spacing:-.035em}}
+/* the light may spill past the picture, never past the page */
+.story{overflow-x:clip}
+
+/* a phone held sideways: the picture beside the steps instead of above them */
+@media (max-width:999px) and (max-height:520px) and (orientation:landscape){
+.js .story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px}
+.js .stage-wrap{height:calc(100svh - 64px);margin:0;padding:0 0 10px;box-shadow:none;background:none}
+.js .step{min-height:88vh}.js .step h2{font-size:32px}.js .step p{font-size:16px}}

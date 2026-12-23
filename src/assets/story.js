@@ -1,10 +1,11 @@
 // Scroll story: the picture follows the step being read.
 // Each element inside the stage says which states it is shown in (data-from / data-to).
 //
-// Two layouts, chosen by window width (see story.css):
+// Three layouts, chosen by window width (see story.css):
 //   wide    - a phone on each side and the words between them. The picture is pinned
 //             while the page scrolls past .track; each step's words fade in and out.
 //   stacked - the picture sticks to the top and the steps scroll under it.
+//   beside  - a phone held sideways: stacked, but with the picture left of the steps.
 (() => {
   const story = document.querySelector('.story');
   if (!story) return;
@@ -19,6 +20,7 @@
   const rail = railBox.querySelector('i');
   const pips = [...stage.querySelectorAll('.pips i')];
   const wide = matchMedia('(min-width: 1000px)');
+  const beside = matchMedia('(max-width: 999px) and (max-height: 520px) and (orientation: landscape)');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   // The drawing has a fixed size in each layout and is scaled to fit.
@@ -52,8 +54,8 @@
   function fit() {
     const [W, H] = wide.matches ? SIZE.wide : SIZE.stacked;
     // The drawing is as wide as the page's column, like every other section.
-    const availW = wide.matches ? wrap.clientWidth : stepsBox.offsetWidth;
-    const availH = wide.matches ? wrap.clientHeight - 24 : innerHeight * 0.46;
+    const availW = wide.matches || beside.matches ? wrap.clientWidth : stepsBox.offsetWidth;
+    const availH = wide.matches ? wrap.clientHeight - 24 : beside.matches ? wrap.clientHeight - 10 : innerHeight * 0.46;
     scale = Math.max(0.3, Math.min(availW / W, availH / H, wide.matches ? 1.5 : 1.1));
     inner.style.transform = `scale(${scale})`;
     stage.style.width = `${W * scale}px`;
@@ -72,6 +74,7 @@
 
   // Stacked layout: the line on screen that decides which step is being read.
   function focusLine() {
+    if (beside.matches) return innerHeight * 0.58;
     const bottom = wrap.getBoundingClientRect().bottom;
     return bottom + (innerHeight - bottom) * 0.45;
   }
